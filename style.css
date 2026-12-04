@@ -97,6 +97,9 @@ button{font-family:inherit}
 #vfx .vx{position:absolute;top:16px;right:20px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3);color:#fff;width:40px;height:40px;font-size:20px;cursor:pointer;opacity:0;transition:opacity .3s}
 #vfx.ended .vx,#vfx:hover .vx{opacity:1}
 
+footer.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;max-width:700px;margin:0 auto;padding:30px 20px 36px;font-size:13px;font-weight:700;letter-spacing:1px}
+footer.legal a{text-decoration:none;cursor:pointer;opacity:.85;transition:opacity .2s}
+footer.legal a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 footer.foot{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,48px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;letter-spacing:1.5px;color:var(--muted)}
 footer.foot a{text-decoration:none}
 footer.foot a:hover{color:#fff}

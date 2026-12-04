@@ -45,9 +45,14 @@ function topbar() {
   </header>`;
 }
 function footer() {
-  return `<footer class="foot"><span>© ${new Date().getFullYear()} SHIDETSU</span>
-    <span><a href="https://www.instagram.com/shidetsuclothing/" target="_blank" rel="noopener">INSTAGRAM</a></span></footer>`;
+  const L = ['WYSYŁKA', 'ZWROTY', 'ODSTĄP OD ZAMÓWIENIA', 'POLITYKA PRYWATNOŚCI', 'NOTA PRAWNA', 'WARUNKI ŚWIADCZENIA USŁUG'];
+  return `<footer class="legal">${L.map(t => `<a href="#" onclick="return false">${t}</a>`).join('')}</footer>`;
 }
+function addFooter() {
+  if (document.querySelector('footer.legal')) return;
+  document.body.insertAdjacentHTML('beforeend', footer());
+}
+document.addEventListener('DOMContentLoaded', addFooter);
 
 /* ---------- film na pełny ekran ---------- */
 function setupVideo() {
