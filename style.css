@@ -1,0 +1,181 @@
+/* ===== SHIDETSU – wspólne style ===== */
+:root{--red:#e0232e;--white:#f2f2f2;--muted:#9a9aa0;--line:rgba(255,255,255,.12);--panel:rgba(14,14,16,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#0b0b0d;color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+
+.bg{position:fixed;inset:-40px;z-index:-2;
+  background:url('bg.jpg') center 40%/cover no-repeat,#121214;
+  filter:blur(9px) brightness(.32) saturate(.85)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.6) 100%)}
+.bg.deep{filter:blur(16px) brightness(.18) saturate(.7)}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- ikona koszyka (strona główna) ---------- */
+.cart-fab{position:fixed;top:20px;right:26px;z-index:20;display:flex;align-items:center;text-decoration:none;opacity:.9;transition:opacity .2s}
+.cart-fab:hover{opacity:1}
+.cart-ico{position:relative;display:inline-flex}
+.cart-ico svg{width:24px;height:24px;stroke:#fff}
+.badge{position:absolute;top:-7px;right:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;line-height:1}
+.badge.on{display:flex}
+
+/* ---------- nagłówek podstron ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(18px,4vw,48px);background:rgba(8,8,10,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .brand img{height:42px;display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.15))}
+.topbar nav{display:flex;align-items:center;gap:26px;font-size:11px;letter-spacing:2.5px}
+.topbar nav a{text-decoration:none;opacity:.8}
+.topbar nav a:hover{opacity:1}
+
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(18px,4vw,40px) 80px}
+.crumbs{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:28px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:#fff}
+
+/* ---------- przyciski ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border:1px solid #fff;
+  font-size:12px;font-weight:700;letter-spacing:3px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .1s}
+.btn:active{transform:scale(.99)}
+.btn-solid{background:#fff;color:#000}
+.btn-solid:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn-ghost{background:transparent;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+
+/* ---------- strona produktu ---------- */
+.product{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.gallery{position:sticky;top:96px}
+.stage{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.07),transparent 65%);border:1px solid var(--line)}
+.stage img{width:84%;height:84%;object-fit:contain;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 20px rgba(255,255,255,.5)) drop-shadow(0 0 46px rgba(255,255,255,.22));
+  transition:transform .5s ease}
+.stage:hover img{transform:scale(1.04)}
+.tag{position:absolute;top:16px;left:16px;font-size:10px;letter-spacing:2px;font-weight:700;padding:6px 10px;background:var(--red);color:#fff}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{width:72px;height:72px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;padding:6px}
+.thumbs button.on{border-color:#fff}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+
+.info h1{font-size:clamp(22px,2.6vw,30px);letter-spacing:2px;line-height:1.2;font-weight:700}
+.sku{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:8px}
+.pprice{font-size:24px;font-weight:700;margin:18px 0 4px}
+.tax{font-size:12px;color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:24px 0}
+
+.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:2px;font-weight:700}
+.label-row .chosen{color:var(--muted);font-weight:400;letter-spacing:1px}
+.linkbtn{background:none;border:0;color:#fff;font-size:11px;letter-spacing:1px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.linkbtn:hover{opacity:1}
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.size{height:46px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.size:hover{border-color:rgba(255,255,255,.5)}
+.size.on{background:#fff;color:#000;border-color:#fff}
+.size.out{color:#555;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.04) 6px 7px)}
+.size-err{color:var(--red);font-size:12px;margin-top:10px;min-height:14px}
+.stock{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 8px #3ccf6e}
+
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);height:46px}
+.qty button{width:44px;height:100%;background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.qty button:hover{background:rgba(255,255,255,.06)}
+.qty span{min-width:36px;text-align:center;font-weight:700}
+.actions{display:grid;gap:10px;margin-top:20px}
+
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.perk{border:1px solid var(--line);padding:14px 10px;text-align:center;font-size:11px;letter-spacing:1px;color:#cfcfd4;line-height:1.5}
+.perk svg{width:20px;height:20px;stroke:#fff;display:block;margin:0 auto 8px}
+
+.acc{border-top:1px solid var(--line);margin-top:26px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:18px 0;font-size:12px;font-weight:700;letter-spacing:2.5px;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:18px;font-weight:400;transition:transform .2s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .body{padding:0 0 20px;font-size:14px;line-height:1.75;color:#cfcfd4}
+.acc ul{padding-left:18px}
+.acc li{margin:3px 0}
+
+table.sz{width:100%;border-collapse:collapse;font-size:13px}
+table.sz th,table.sz td{padding:11px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.sz th{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}
+table.sz td:first-child,table.sz th:first-child{text-align:left;font-weight:700}
+table.sz tr.hl td{background:rgba(255,255,255,.07)}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* ---------- okno: tabela rozmiarów ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.sheet.open{display:flex}
+.sheet .box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#111114;border:1px solid var(--line);padding:28px}
+.sheet h3{font-size:14px;letter-spacing:3px;margin-bottom:6px}
+.sheet .x{float:right;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;right:24px;top:84px;z-index:70;width:min(360px,calc(100% - 32px));background:#111114;border:1px solid var(--line);
+  padding:16px;display:flex;gap:14px;align-items:center;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast img{width:58px;height:58px;object-fit:contain}
+.toast .t1{font-size:11px;letter-spacing:2px;color:#3ccf6e;font-weight:700;margin-bottom:4px}
+.toast .t2{font-size:13px}
+.toast a{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:2px;font-weight:700}
+
+/* ---------- koszyk ---------- */
+.cart-title{font-size:clamp(22px,3vw,30px);letter-spacing:3px;margin-bottom:6px}
+.cart-sub{color:var(--muted);font-size:13px;margin-bottom:30px}
+.cart{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+.lines{border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:110px 1fr auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .thumb{width:110px;height:110px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03)}
+.line .thumb img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+.line .nm{font-size:13px;font-weight:700;letter-spacing:1.5px;text-decoration:none}
+.line .meta{font-size:12px;color:var(--muted);margin:6px 0 12px}
+.line .rm{background:none;border:0;color:var(--muted);font-size:11px;letter-spacing:1px;text-decoration:underline;cursor:pointer;margin-left:14px}
+.line .rm:hover{color:#fff}
+.line .lp{font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+.line .qty{height:38px}
+.line .qty button{width:36px}
+.summary{position:sticky;top:96px;border:1px solid var(--line);background:var(--panel);padding:26px}
+.summary h2{font-size:12px;letter-spacing:3px;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;font-size:14px;margin:10px 0;color:#d4d4d8}
+.row.total{font-size:18px;font-weight:700;color:#fff;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.free{font-size:12px;color:var(--muted);margin:14px 0 4px}
+.bar{height:3px;background:rgba(255,255,255,.1);margin-bottom:18px}
+.bar i{display:block;height:100%;background:#fff;transition:width .3s}
+.code{display:flex;gap:8px;margin:18px 0}
+.code input{flex:1;height:44px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;padding:0 12px;font-size:13px}
+.code button{height:44px;padding:0 16px;background:none;border:1px solid var(--line);color:#fff;font-size:11px;letter-spacing:2px;cursor:pointer}
+.code-msg{font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:12px;min-height:14px}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;color:var(--muted);margin-top:14px;letter-spacing:1px}
+.secure svg{width:14px;height:14px;stroke:var(--muted)}
+.pay{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.pay span{font-size:10px;font-weight:700;letter-spacing:1px;border:1px solid var(--line);padding:5px 8px;color:#cfcfd4}
+.empty{text-align:center;padding:70px 20px;border:1px solid var(--line);background:var(--panel)}
+.empty p{color:var(--muted);margin:10px 0 26px}
+.empty .btn{max-width:300px;margin:0 auto}
+
+/* ---------- film na pełny ekran ---------- */
+#vfx{position:fixed;inset:0;z-index:9999;background:#000;display:none}
+#vfx.on{display:block}
+#vfx video{width:100%;height:100%;object-fit:contain;background:#000}
+#vfx .vx{position:absolute;top:16px;right:20px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3);color:#fff;width:40px;height:40px;font-size:20px;cursor:pointer;opacity:0;transition:opacity .3s}
+#vfx.ended .vx,#vfx:hover .vx{opacity:1}
+
+footer.foot{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,48px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+footer.foot a{text-decoration:none}
+footer.foot a:hover{color:#fff}
+
+@media (max-width:880px){
+  .product,.cart{grid-template-columns:1fr}
+  .gallery,.summary{position:static}
+  .sizes{grid-template-columns:repeat(3,1fr)}
+  .topbar nav .hide-m{display:none}
+}
+@media (max-width:520px){
+  .line{grid-template-columns:80px 1fr;gap:14px}
+  .line .thumb{width:80px;height:80px}
+  .line .lp{grid-column:2;text-align:left}
+}

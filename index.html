@@ -5,31 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHIDETSU</title>
 <link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="shop.js"></script>
 <style>
-  /* ====== EDYCJA: tło – wrzuć swój obrazek jako bg.jpg obok index.html ====== */
-  :root{ --red:#e0232e; --white:#f2f2f2; }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{min-height:100%}
-  body{
-    background:#0b0b0d; color:var(--white);
-    font-family:Arial,Helvetica,sans-serif; overflow-x:hidden;
-  }
-  .bg{
-    position:fixed; inset:-40px; z-index:-2;
-    background:
-      url('bg.jpg') center 40%/cover no-repeat,
-      radial-gradient(ellipse at 25% 30%, #3a3a40 0%, transparent 55%),
-      radial-gradient(ellipse at 80% 75%, #3b2a26 0%, transparent 50%),
-      #121214;
-    filter:blur(9px) brightness(.32) saturate(.85);
-  }
-  .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.6) 100%)}
-  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-  .lock{position:fixed;top:22px;right:28px;opacity:.85;cursor:pointer;z-index:5}
-  .lock svg{width:22px;height:22px;stroke:#fff}
-
+  
   main{display:flex;flex-direction:column;align-items:center;padding:56px 20px 60px;min-height:100vh}
 
   /* ---------- LOGO 3D ---------- */
@@ -43,12 +22,10 @@
     background-size:250% 100%;animation:shine 4.5s ease-in-out infinite}
   @keyframes shine{0%,55%{background-position:130% 0}100%{background-position:-130% 0}}
 
-  .drop{font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:3px;margin-bottom:28px;text-align:center}
-  .drop .r{color:var(--red)}
 
   /* ---------- KOSZULKI ---------- */
   .products{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-bottom:38px}
-  .card{cursor:pointer;width:300px;padding:10px 10px 0;display:flex;flex-direction:column;align-items:center;transition:transform .25s}
+  .card{text-decoration:none;color:inherit;cursor:pointer;width:300px;padding:10px 10px 0;display:flex;flex-direction:column;align-items:center;transition:transform .25s}
   .card:hover{transform:translateY(-6px)}
   .card img{width:100%;aspect-ratio:1/0.9;object-fit:contain;
     filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 18px rgba(255,255,255,.55)) drop-shadow(0 0 40px rgba(255,255,255,.25));
@@ -59,23 +36,11 @@
   .name{font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;margin-top:22px;text-align:center}
   .price{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:18px;margin:8px 0 16px;line-height:1}
   .price small{font-size:inherit;color:inherit;margin-left:5px}
-  .old{font-size:12px;color:#888;text-decoration:line-through;margin-right:6px;font-family:Arial,Helvetica,sans-serif}
-  .kup{width:100%;background:#fff;color:#000;border:0;padding:14px 0;
-    font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:3px;cursor:pointer;transition:background .2s,color .2s}
-  .kup:hover{background:var(--red);color:#fff}
 
   .ig{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;
     font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:3px}
   .ig svg{width:24px;height:24px}
 
-  /* ---------- RICK ROLL ---------- */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-  .modal.open{display:flex}
-  .modal .box{width:min(860px,100%);text-align:center}
-  .modal iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
-  .modal p{font-family:Arial,Helvetica,sans-serif;letter-spacing:2px;font-size:14px;margin-bottom:14px}
-  .close{margin-top:16px;background:none;border:1px solid #fff;color:#fff;padding:10px 26px;
-    font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:3px;cursor:pointer}
 
   @media (max-width:600px){ .card{width:100%;max-width:320px} main{padding-top:40px} }
 </style>
@@ -83,9 +48,7 @@
 <body>
 <div class="bg"></div><div class="grain"></div>
 
-<div class="lock" title="Wejdź" onclick="rick()">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-</div>
+<a class="cart-fab" href="koszyk.html" aria-label="Koszyk"><span class="cart-ico" id="cfab"></span></a>
 
 <main>
   <div class="logo-stage" id="stage">
@@ -94,16 +57,16 @@
 
   <!-- ====== EDYCJA: koszulki – podmień zdjęcia, nazwy i ceny ====== -->
   <section class="products">
-    <div class="card" onclick="rick()">
+    <a class="card" href="produkt.html?p=rick">
       <img src="koszulka-1.png" alt="Shidetsu Rick Owens T-Shirt">
       <div class="name">SHIDETSU RICK OWENS T-SHIRT</div>
       <div class="price">149<small>ZŁ</small></div>
-    </div>
-    <div class="card" onclick="rick()">
+    </a>
+    <a class="card" href="produkt.html?p=kawaii">
       <img src="koszulka-2.png" alt="Shidetsu T-Shirt">
       <div class="name">SHIDETSU T-SHIRT</div>
       <div class="price">149<small>ZŁ</small></div>
-    </div>
+    </a>
   </section>
 
   <a class="ig" href="https://www.instagram.com/shidetsuclothing/" target="_blank" rel="noopener">
@@ -111,14 +74,6 @@
     SHIDETSUCLOTHING
   </a>
 </main>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeRick()">
-  <div class="box">
-    <p>DZIĘKUJEMY ZA ZAKUP 🙂</p>
-    <div id="player"></div>
-    <button class="close" onclick="closeRick()">ZAMKNIJ</button>
-  </div>
-</div>
 
 <script>
 /* ---------- 3D logo: warstwy ułożone w głąb ---------- */
@@ -153,17 +108,7 @@ addEventListener('deviceorientation', e => {
   requestAnimationFrame(loop);
 })();
 
-/* ---------- Rick roll ---------- */
-function rick(){
-  document.getElementById('player').innerHTML =
-    '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-  document.getElementById('modal').classList.add('open');
-}
-function closeRick(){
-  document.getElementById('modal').classList.remove('open');
-  document.getElementById('player').innerHTML = '';
-}
-addEventListener('keydown', e => { if (e.key === 'Escape') closeRick(); });
+document.getElementById('cfab').innerHTML = CART_SVG + '<span class="badge"></span>';
 </script>
 </body>
 </html>
