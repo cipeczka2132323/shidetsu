@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHIDETSU</title>
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css?v=1796356620">
-<script src="shop.js?v=1796356620"></script>
+<link rel="icon" href="logo-hq.png">
+<link rel="stylesheet" href="style.css?v=1796356749">
+<script src="shop.js?v=1796356749"></script>
 <style>
   
   main{display:flex;flex-direction:column;align-items:center;padding:56px 20px 40px;min-height:calc(100vh - 110px)}
 
   /* ---------- LOGO 3D ---------- */
-  .logo-stage{perspective:900px;width:min(380px,80vw);aspect-ratio:776/406;margin-bottom:44px;cursor:grab}
+  .logo-stage{perspective:900px;width:min(380px,80vw);aspect-ratio:1310/615;margin-bottom:44px;cursor:grab}
   .logo3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .12s ease-out}
   .logo3d img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
-  .logo3d img.front{filter:drop-shadow(0 0 1px rgba(255,255,255,.4))}
+  .logo3d img.front{filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 8px 10px rgba(0,0,0,.55))}
   .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;
-    -webkit-mask:url(logo.png) center/100% 100% no-repeat; mask:url(logo.png) center/100% 100% no-repeat;
+    -webkit-mask:url(logo-hq.png) center/100% 100% no-repeat; mask:url(logo-hq.png) center/100% 100% no-repeat;
     background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 48%,transparent 62%);
     background-size:250% 100%;animation:shine 4.5s ease-in-out infinite}
   @keyframes shine{0%,55%{background-position:130% 0}100%{background-position:-130% 0}}
@@ -79,7 +79,7 @@
 /* ---------- 3D logo: warstwy ułożone w głąb ---------- */
 const logo = document.getElementById('logo'), LAYERS = 14, DEPTH = 1.6;
 for (let i = LAYERS; i >= 0; i--) {
-  const img = new Image(); img.src = 'logo.png'; img.alt = i ? '' : 'Shidetsu';
+  const img = new Image(); img.src = 'logo-hq.png'; img.alt = i ? '' : 'Shidetsu';
   img.style.transform = `translateZ(${-i*DEPTH}px)`;
   if (i) img.style.filter = `brightness(${0.18 + 0.25*(1-i/LAYERS)})`;
   else img.className = 'front';

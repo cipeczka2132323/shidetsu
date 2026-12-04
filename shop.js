@@ -40,7 +40,7 @@ function updateBadge() {
 const CART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 function topbar() {
   return `<header class="head">
-    <a class="brand" href="index.html"><img src="logo.png" alt="Shidetsu"></a>
+    <a class="brand" href="index.html"><img src="logo-hq.png" alt="Shidetsu"></a>
     <a href="koszyk.html" class="cart-fab" aria-label="Koszyk"><span class="cart-ico">${CART_SVG}<span class="badge"></span></span></a>
   </header>`;
 }
