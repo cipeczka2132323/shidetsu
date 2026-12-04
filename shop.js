@@ -1,20 +1,11 @@
 /* ===== SHIDETSU – produkty, koszyk, film ===== */
+const INFO = ['100% bawełna', 'Gramatura 240 g/m²', 'Krój oversize', 'Nadruk DTG', 'Pranie w 30°C na lewej stronie'];
 const PRODUCTS = {
-  rick: {
-    name: 'SHIDETSU RICK OWENS T-SHIRT', price: 149, img: 'koszulka-1.png', sku: 'SHD-001-BLK', color: 'Czarny',
-    tag: 'DROP 01',
-    lead: 'Oversize’owy T-shirt z grubej, ciężkiej bawełny z nadrukiem dziewczyny-demona i logo Shidetsu z katakaną シデツ. Mocny print na czarnym, sprane wykończenie, krój, który dobrze leży.',
-    print: 'Duży nadruk z przodu, mała metka Shidetsu na karku'
-  },
-  kawaii: {
-    name: 'SHIDETSU T-SHIRT', price: 149, img: 'koszulka-2.png', sku: 'SHD-002-BLK', color: 'Czarny',
-    tag: 'DROP 01',
-    lead: 'Oversize’owy T-shirt z grubej bawełny z różowym nadrukiem w stylu anime z lat 2000 i napisem „i love you so much.”. Soczyste kolory, sprane czarne tło, luźny krój.',
-    print: 'Duży wielokolorowy nadruk z przodu, mała metka Shidetsu na karku'
-  }
+  rick:   { name: 'SHIDETSU RICK OWENS T-SHIRT', price: 149, img: 'koszulka-1.png', color: 'Czarny', info: INFO },
+  kawaii: { name: 'SHIDETSU T-SHIRT',            price: 149, img: 'koszulka-2.png', color: 'Czarny', info: INFO }
 };
-const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-const SOLD_OUT = ['XS'];
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+const SOLD_OUT = [];
 const SIZE_CHART = [
   ['S', 56, 70, 22], ['M', 58, 72, 23], ['L', 61, 74, 24], ['XL', 64, 76, 25], ['XXL', 67, 78, 26]
 ];
@@ -48,13 +39,9 @@ function updateBadge() {
 /* ---------- wspólne kawałki ---------- */
 const CART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 function topbar() {
-  return `<header class="topbar">
+  return `<header class="head">
     <a class="brand" href="index.html"><img src="logo.png" alt="Shidetsu"></a>
-    <nav>
-      <a href="index.html" class="hide-m">SKLEP</a>
-      <a href="https://www.instagram.com/shidetsuclothing/" target="_blank" rel="noopener" class="hide-m">INSTAGRAM</a>
-      <a href="koszyk.html" class="cart-ico" aria-label="Koszyk">${CART_SVG}<span class="badge"></span></a>
-    </nav>
+    <a href="koszyk.html" class="cart-fab" aria-label="Koszyk"><span class="cart-ico">${CART_SVG}<span class="badge"></span></span></a>
   </header>`;
 }
 function footer() {

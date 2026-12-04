@@ -10,152 +10,78 @@
 <script src="shop.js"></script>
 </head>
 <body>
-<div class="bg deep"></div><div class="grain"></div>
+<div class="bg"></div><div class="grain"></div>
 <div id="top"></div>
 
-<main class="wrap">
-  <div class="crumbs"><a href="index.html">SKLEP</a> / <span id="crumb"></span></div>
-
-  <section class="product">
-    <div class="gallery">
-      <div class="stage"><span class="tag" id="tag"></span><img id="pimg" alt=""></div>
+<main class="page">
+  <section class="pp">
+    <div>
+      <div class="pp-img"><img id="pimg" alt=""></div>
     </div>
 
-    <div class="info">
+    <div class="pp-r">
       <h1 id="pname"></h1>
-      <div class="sku" id="psku"></div>
-      <div class="pprice" id="pprice"></div>
-      <div class="tax">Cena zawiera VAT. Darmowa dostawa od 299 zł.</div>
+      <div class="pp-price" id="pprice"></div>
+      <div class="pp-tax">Cena zawiera VAT.</div>
 
-      <div class="hr"></div>
+      <div class="pp-lbl">Rozmiar</div>
+      <div class="pills" id="sizes"></div>
+      <div class="pp-err" id="serr"></div>
 
-      <div class="label-row">
-        <span>ROZMIAR <span class="chosen" id="chosen"></span></span>
-        <button class="linkbtn" onclick="openChart()">Tabela rozmiarów</button>
-      </div>
-      <div class="sizes" id="sizes"></div>
-      <div class="size-err" id="serr"></div>
-      <div class="stock"><span class="dot"></span>Dostępny · wysyłka w 24 h</div>
+      <div class="pp-lbl" style="margin-top:6px">Kolor</div>
+      <div class="pills"><button class="pill on">Czarny</button></div>
 
-      <div class="label-row" style="margin-top:22px"><span>ILOŚĆ</span></div>
-      <div class="qty"><button onclick="setQty(-1)" aria-label="Mniej">−</button><span id="qty">1</span><button onclick="setQty(1)" aria-label="Więcej">+</button></div>
+      <div class="pp-lbl">Ilość</div>
+      <div class="qbox"><button onclick="setQty(-1)" aria-label="Mniej">−</button><span id="qty">1</span><button onclick="setQty(1)" aria-label="Więcej">+</button></div>
 
-      <div class="actions">
-        <button class="btn btn-ghost" onclick="add(false)">DODAJ DO KOSZYKA</button>
-        <button class="btn btn-solid" onclick="add(true)">KUP TERAZ</button>
+      <div class="pp-btns">
+        <button class="cta cta-black" onclick="add(false)">DODAJ DO KOSZYKA</button>
+        <button class="cta cta-white" onclick="add(true)">KUP TERAZ</button>
       </div>
 
-      <div class="perks">
-        <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Wysyłka<br>w 24 h</div>
-        <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>14 dni<br>na zwrot</div>
-        <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bezpieczne<br>płatności</div>
-      </div>
-
-      <div class="acc">
-        <details open>
-          <summary>OPIS</summary>
-          <div class="body"><p id="plead"></p></div>
-        </details>
-        <details>
-          <summary>SZCZEGÓŁY I MATERIAŁ</summary>
-          <div class="body"><ul id="pdetails"></ul></div>
-        </details>
-        <details>
-          <summary>TABELA ROZMIARÓW</summary>
-          <div class="body" id="chartInline"></div>
-        </details>
-        <details>
-          <summary>PIELĘGNACJA</summary>
-          <div class="body"><ul>
-            <li>Pranie w 30°C, na lewej stronie</li>
-            <li>Nie wybielać, nie suszyć w suszarce bębnowej</li>
-            <li>Prasować na lewej stronie, nie po nadruku</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary>WYSYŁKA I ZWROTY</summary>
-          <div class="body"><ul>
-            <li>InPost Paczkomat – 14,99 zł · Kurier – 16,99 zł</li>
-            <li>Darmowa dostawa od 299 zł</li>
-            <li>Zamówienia wysyłamy w ciągu 24 h w dni robocze</li>
-            <li>14 dni na zwrot bez podania przyczyny</li>
-          </ul></div>
-        </details>
+      <div class="pp-desc">
+        <p id="pinfo"></p>
+        <p>Tabela rozmiarów (długość / szerokość)</p>
+        <div class="pp-chart" id="chart"></div>
       </div>
     </div>
   </section>
 </main>
-<div id="foot"></div>
 
-<div class="sheet" id="sheet" onclick="if(event.target===this)closeChart()">
-  <div class="box">
-    <button class="x" onclick="closeChart()" aria-label="Zamknij">×</button>
-    <h3>TABELA ROZMIARÓW</h3>
-    <div class="note" style="margin:0 0 16px">Wymiary w centymetrach, mierzone na płasko.</div>
-    <div id="chartModal"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast">
-  <img id="timg" alt="">
-  <div><div class="t1">✓ DODANO DO KOSZYKA</div><div class="t2" id="tname"></div><a href="koszyk.html">PRZEJDŹ DO KOSZYKA →</a></div>
-</div>
+<div class="toast" id="toast">Dodano do koszyka <a href="koszyk.html">Przejdź do koszyka</a></div>
 
 <script>
 document.getElementById('top').innerHTML = topbar();
-document.getElementById('foot').innerHTML = footer();
 
-const id = new URLSearchParams(location.search).get('p') in PRODUCTS ? new URLSearchParams(location.search).get('p') : 'rick';
+const q = new URLSearchParams(location.search).get('p');
+const id = q in PRODUCTS ? q : 'rick';
 const P = PRODUCTS[id];
 let size = null, qty = 1;
 
 document.title = P.name + ' – SHIDETSU';
-crumb.textContent = P.name;
-pname.innerHTML = P.name.replace('T-SHIRT', '<span style="white-space:nowrap">T-SHIRT</span>');
-psku.textContent = 'KOLOR: ' + P.color.toUpperCase() + ' · ' + P.sku;
-pprice.textContent = zl(P.price);
+pname.textContent = P.name;
+pprice.textContent = P.price.toFixed(2).replace('.', ',') + ' PLN';
 pimg.src = P.img; pimg.alt = P.name;
-tag.textContent = P.tag;
-plead.textContent = P.lead;
-pdetails.innerHTML = [
-  '100% bawełna, gramatura 240 g/m²',
-  'Krój oversize: obniżona linia ramion, szersze rękawy',
-  'Sprane wykończenie (garment-dyed), nie kurczy się po praniu',
-  P.print,
-  'Ściągacz przy szyi 2,5 cm, wzmocnione szwy',
-  'Projekt: Shidetsu, Polska'
-].map(x => '<li>' + x + '</li>').join('');
-
-function chartHTML() {
-  return '<table class="sz"><thead><tr><th>ROZMIAR</th><th>SZEROKOŚĆ</th><th>DŁUGOŚĆ</th><th>RĘKAW</th></tr></thead><tbody>' +
-    SIZE_CHART.map(r => `<tr class="${r[0] === size ? 'hl' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('') +
-    '</tbody></table><div class="note">Szerokość mierzona pod pachami, długość od najwyższego punktu ramienia do dołu. Krój jest oversize – jeśli wolisz bardziej dopasowany fason, wybierz rozmiar mniejszy.</div>';
-}
-function renderChart() { chartInline.innerHTML = chartHTML(); chartModal.innerHTML = chartHTML(); }
+pinfo.innerHTML = P.info.join('<br>');
+chart.innerHTML = SIZE_CHART.map(r => `<span>${r[0]}</span><span>${r[2]} cm</span><span>${r[1]} cm</span>`).join('');
 
 function renderSizes() {
   sizes.innerHTML = SIZES.map(s => {
     const out = SOLD_OUT.includes(s);
-    return `<button class="size${out ? ' out' : ''}${s === size ? ' on' : ''}" ${out ? 'disabled title="Wyprzedane"' : ''} onclick="pick('${s}')">${s}</button>`;
+    return `<button class="pill${out ? ' out' : ''}${s === size ? ' on' : ''}" ${out ? 'disabled title="Wyprzedane"' : ''} onclick="pick('${s}')">${s}</button>`;
   }).join('');
-  chosen.textContent = size ? '· ' + size : '';
 }
-function pick(s) { size = s; serr.textContent = ''; renderSizes(); renderChart(); }
+function pick(s) { size = s; serr.textContent = ''; renderSizes(); }
 function setQty(d) { qty = Math.max(1, Math.min(10, qty + d)); document.getElementById('qty').textContent = qty; }
 
 let tt;
 function add(buyNow) {
-  if (!size) { serr.textContent = 'Wybierz rozmiar'; sizes.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (!size) { serr.textContent = 'Wybierz rozmiar'; return; }
   addToCart(id, size, qty);
   if (buyNow) { location.href = 'koszyk.html'; return; }
-  timg.src = P.img; tname.textContent = P.name + ' · ' + size + ' × ' + qty;
-  toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 4000);
+  toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3500);
 }
-function openChart() { sheet.classList.add('open'); }
-function closeChart() { sheet.classList.remove('open'); }
-addEventListener('keydown', e => { if (e.key === 'Escape') closeChart(); });
-
-renderSizes(); renderChart();
+renderSizes();
 </script>
 </body>
 </html>

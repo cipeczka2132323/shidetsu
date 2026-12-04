@@ -9,74 +9,57 @@
 <script src="shop.js"></script>
 </head>
 <body>
-<div class="bg deep"></div><div class="grain"></div>
+<div class="bg"></div><div class="grain"></div>
 <div id="top"></div>
 
-<main class="wrap">
-  <div class="crumbs"><a href="index.html">SKLEP</a> / KOSZYK</div>
-  <h1 class="cart-title">KOSZYK</h1>
-  <div class="cart-sub" id="sub"></div>
+<main class="page ck">
+  <h1>Koszyk</h1>
   <div id="view"></div>
 </main>
-<div id="foot"></div>
 
 <script>
 document.getElementById('top').innerHTML = topbar();
-document.getElementById('foot').innerHTML = footer();
 setupVideo();   // film wczytuje się od razu po wejściu do koszyka
+
+const pln = n => n.toFixed(2).replace('.', ',') + ' PLN';
 
 function render() {
   const c = getCart().filter(l => PRODUCTS[l.id]);
-  const n = c.reduce((s, l) => s + l.qty, 0);
-  sub.textContent = n ? n + (n === 1 ? ' produkt' : n < 5 ? ' produkty' : ' produktów') : '';
   if (!c.length) {
-    view.innerHTML = `<div class="empty"><h2 style="font-size:14px;letter-spacing:3px">TWÓJ KOSZYK JEST PUSTY</h2>
-      <p>Wybierz coś z dropu Shidetsu.</p><a class="btn btn-solid" href="index.html">WRÓĆ DO SKLEPU</a></div>`;
+    view.innerHTML = `<div class="ck-empty"><p>Twój koszyk jest pusty.</p>
+      <a class="cta cta-black" href="index.html">WRÓĆ DO SKLEPU</a></div>`;
     return;
   }
   const subtotal = c.reduce((s, l) => s + PRODUCTS[l.id].price * l.qty, 0);
   const ship = subtotal >= FREE_SHIP ? 0 : SHIP;
-  const left = Math.max(0, FREE_SHIP - subtotal);
-  view.innerHTML = `<div class="cart">
-    <div class="lines">${c.map((l, i) => {
+  view.innerHTML = `<div class="ck-grid">
+    <div>${c.map((l, i) => {
       const p = PRODUCTS[l.id];
-      return `<div class="line">
-        <a class="thumb" href="produkt.html?p=${l.id}"><img src="${p.img}" alt="${p.name}"></a>
+      return `<div class="ck-line">
+        <a href="produkt.html?p=${l.id}"><img src="${p.img}" alt="${p.name}"></a>
         <div>
-          <a class="nm" href="produkt.html?p=${l.id}">${p.name}</a>
-          <div class="meta">Rozmiar: ${l.size} · Kolor: ${p.color} · ${zl(p.price)}</div>
+          <a class="ck-name" href="produkt.html?p=${l.id}">${p.name}</a>
+          <div class="ck-meta">Rozmiar: ${l.size} · Kolor: ${p.color} · ${pln(p.price)}</div>
           <div style="display:flex;align-items:center">
-            <div class="qty"><button onclick="chg(${i},-1)" aria-label="Mniej">−</button><span>${l.qty}</span><button onclick="chg(${i},1)" aria-label="Więcej">+</button></div>
-            <button class="rm" onclick="rm(${i})">Usuń</button>
+            <div class="qbox"><button onclick="chg(${i},-1)" aria-label="Mniej">−</button><span>${l.qty}</span><button onclick="chg(${i},1)" aria-label="Więcej">+</button></div>
+            <button class="ck-rm" onclick="rm(${i})">Usuń</button>
           </div>
         </div>
-        <div class="lp">${zl(p.price * l.qty)}</div>
+        <div class="ck-lp">${pln(p.price * l.qty)}</div>
       </div>`;
     }).join('')}</div>
 
-    <aside class="summary">
-      <h2>PODSUMOWANIE</h2>
-      <div class="free">${left > 0 ? 'Brakuje ' + zl(left) + ' do darmowej dostawy' : '✓ Masz darmową dostawę'}</div>
-      <div class="bar"><i style="width:${Math.min(100, subtotal / FREE_SHIP * 100)}%"></i></div>
-      <div class="row"><span>Suma częściowa</span><span>${zl(subtotal)}</span></div>
-      <div class="row"><span>Dostawa (InPost Paczkomat)</span><span>${ship ? zl(ship) : 'Gratis'}</span></div>
-      <div class="code"><input id="code" placeholder="Kod rabatowy"><button onclick="applyCode()">DODAJ</button></div>
-      <div class="code-msg" id="cmsg"></div>
-      <div class="row total"><span>Razem</span><span>${zl(subtotal + ship)}</span></div>
-      <div style="font-size:11px;color:var(--muted);margin:4px 0 18px">w tym VAT</div>
-      <button class="btn btn-solid" onclick="playVideo()">KUP</button>
-      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bezpieczne, szyfrowane płatności</div>
-      <div class="pay"><span>BLIK</span><span>VISA</span><span>MASTERCARD</span><span>PRZELEWY24</span></div>
-    </aside>
+    <div class="ck-sum">
+      <div class="ck-row"><span>Suma częściowa</span><span>${pln(subtotal)}</span></div>
+      <div class="ck-row"><span>Dostawa</span><span>${ship ? pln(ship) : 'Gratis'}</span></div>
+      <div class="ck-row big"><span>Razem</span><span>${pln(subtotal + ship)}</span></div>
+      <div class="ck-small">Cena zawiera VAT. Darmowa dostawa od 299 PLN.</div>
+      <button class="cta cta-black" onclick="playVideo()">KUP</button>
+    </div>
   </div>`;
 }
-function chg(i, d) {
-  const c = getCart(); c[i].qty = Math.max(1, Math.min(10, c[i].qty + d)); saveCart(c); render();
-}
+function chg(i, d) { const c = getCart(); c[i].qty = Math.max(1, Math.min(10, c[i].qty + d)); saveCart(c); render(); }
 function rm(i) { const c = getCart(); c.splice(i, 1); saveCart(c); render(); }
-function applyCode() {
-  cmsg.textContent = document.getElementById('code').value.trim() ? 'Ten kod jest nieprawidłowy lub wygasł.' : '';
-}
 render();
 addEventListener('storage', render);
 </script>
