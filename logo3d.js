@@ -14,7 +14,7 @@ try {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.05;
   const cv = renderer.domElement;
   cv.className = 'logo-canvas';
   stage.appendChild(cv);
@@ -44,7 +44,7 @@ try {
   strip(12, 90, 70, 0, 45, 0, 0, 3);           // prawy softbox
   strip(120, 6, 0, -40, 60, 0, 0.25, 2.2);     // dolny skośny pasek
   strip(30, 30, 30, 30, -60, 0, 0, 1.5);       // światło z tyłu (krawędzie)
-  strip(110, 40, -10, 30, 90, 0, -0.2, 4.5);    // duży softbox za kamerą – jasny przód liter
+  strip(110, 40, -10, 30, 90, 0, -0.2, 1.6);    // duży softbox za kamerą – jasny przód liter
   strip(200, 25, 0, -90, 0, 0, 0, 0.35);       // podłoga – delikatne odbicie
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(env, 0.035).texture;
@@ -53,7 +53,7 @@ try {
   const shapes = [];
   data.paths.forEach(p => SVGLoader.createShapes(p).forEach(s => shapes.push(s)));
   const geo = new THREE.ExtrudeGeometry(shapes, {
-    depth: 16, curveSegments: 6,
+    depth: 20, curveSegments: 6,
     bevelEnabled: true, bevelThickness: 5, bevelSize: 2.2, bevelOffset: 0, bevelSegments: 8
   });
   geo.scale(1, -1, 1);                // SVG ma oś Y w dół
@@ -62,13 +62,21 @@ try {
   bb.getCenter(c); geo.translate(-c.x, -c.y, -c.z);
   geo.computeVertexNormals();
   const W = bb.max.x - bb.min.x, H = bb.max.y - bb.min.y;
+  // delikatny srebrny gradient na licu: jaśniej u góry, szarzej na dole, jak w oryginalnym logo
+  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const yy = (pos.getY(i) + H / 2) / H, xx = (pos.getX(i) + W / 2) / W;
+    const v = 0.32 + 0.68 * Math.pow(yy, 0.7) + 0.06 * Math.sin(xx * 9);
+    col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = Math.min(1, v);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
 
   const chrome = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 1, roughness: 0.18,
+    color: 0xf0ede9, metalness: 0.8, roughness: 0.24, vertexColors: true,
     clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.6
   });
   // ExtrudeGeometry: grupa 0 = przód/tył, grupa 1 = boki + faza → boki trochę ciemniejsze
-  const sides = chrome.clone(); sides.color.set(0xb9bcc4); sides.roughness = 0.22;
+  const sides = chrome.clone(); sides.color.set(0x4a4a50); sides.vertexColors = false; sides.metalness = 0.8; sides.roughness = 0.35; sides.clearcoat = 0.3;
   const mesh = new THREE.Mesh(geo, [chrome, sides]);
   const pivot = new THREE.Group(); pivot.add(mesh); scene.add(pivot);
 
@@ -105,8 +113,8 @@ try {
   let first = true;
   renderer.setAnimationLoop(() => {
     const t = clock.getElapsedTime();
-    const ax = idle ? Math.sin(t * 0.6) * 0.3 : tx;
-    const ay = idle ? Math.sin(t * 0.5) * 0.12 : ty;
+    const ax = idle ? Math.sin(t * 0.6) * 0.1 : tx * 0.35;
+    const ay = (idle ? Math.sin(t * 0.5) * 0.04 : ty * 0.3) - 0.22;
     ry += (ax - ry) * 0.06; rx += (ay - rx) * 0.06;
     pivot.rotation.set(rx, ry, 0);
     pivot.position.y = Math.sin(t * 1.1) * H * 0.012;
