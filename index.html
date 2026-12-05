@@ -3,15 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EJ CYCUS</title>
+<title>SHIDETSU</title>
+<link rel="icon" href="logo-hq.png">
+<link rel="stylesheet" href="style.css?v=1796356749">
+<script src="shop.js?v=1796356749"></script>
 <style>
-  html,body{margin:0;height:100%;background:#000}
-  body{display:flex;align-items:center;justify-content:center;overflow:hidden}
-  h1{margin:0;padding:0 4vw;color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:900;
-     font-size:clamp(48px,14vw,220px);line-height:1;text-align:center;letter-spacing:-.02em}
+  
+  main{display:flex;flex-direction:column;align-items:center;padding:56px 20px 40px;min-height:calc(100vh - 110px)}
+
+  /* ---------- LOGO 3D ---------- */
+  .logo-stage{perspective:900px;width:min(380px,80vw);aspect-ratio:1310/615;margin-bottom:44px;cursor:grab}
+  .logo3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .12s ease-out}
+  .logo3d img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .logo3d img.front{filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+  .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;
+    -webkit-mask:url(logo-hq.png) center/100% 100% no-repeat; mask:url(logo-hq.png) center/100% 100% no-repeat;
+    background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 48%,transparent 62%);
+    background-size:250% 100%;animation:shine 4.5s ease-in-out infinite}
+  @keyframes shine{0%,55%{background-position:130% 0}100%{background-position:-130% 0}}
+
+
+  /* ---------- KOSZULKI ---------- */
+  .products{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-bottom:38px}
+  .card{text-decoration:none;color:inherit;cursor:pointer;width:300px;padding:10px 10px 0;display:flex;flex-direction:column;align-items:center;transition:transform .25s}
+  .card:hover{transform:translateY(-6px)}
+  .card img{width:100%;aspect-ratio:1/0.9;object-fit:contain;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 18px rgba(255,255,255,.55)) drop-shadow(0 0 40px rgba(255,255,255,.25));
+    transition:transform .35s, filter .35s}
+  .card:hover img{transform:scale(1.05);
+    filter:drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 26px rgba(255,255,255,.7)) drop-shadow(0 0 60px rgba(255,255,255,.35))}
+  .products{gap:56px !important}
+  .name{font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;margin-top:22px;text-align:center}
+  .price{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:18px;margin:8px 0 16px;line-height:1}
+  .price small{font-size:inherit;color:inherit;margin-left:5px}
+
+  .ig{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:3px}
+  .ig svg{width:24px;height:24px}
+
+
+  @media (max-width:600px){ .card{width:100%;max-width:320px} main{padding-top:40px} }
 </style>
 </head>
 <body>
-<h1>EJ CYCUS</h1>
+<div class="bg"></div><div class="grain"></div>
+
+<a class="cart-fab" href="koszyk.html" aria-label="Koszyk"><span class="cart-ico" id="cfab"></span></a>
+
+<main>
+  <div class="logo-stage" id="stage">
+    <div class="logo3d" id="logo"></div>
+  </div>
+
+  <!-- ====== EDYCJA: koszulki – podmień zdjęcia, nazwy i ceny ====== -->
+  <section class="products">
+    <a class="card" href="produkt.html?p=rick">
+      <img src="koszulka-1.png" alt="Shidetsu Rick Owens T-Shirt">
+      <div class="name">SHIDETSU RICK OWENS T-SHIRT</div>
+      <div class="price">149<small>ZŁ</small></div>
+    </a>
+    <a class="card" href="produkt.html?p=kawaii">
+      <img src="koszulka-2.png" alt="Shidetsu T-Shirt">
+      <div class="name">SHIDETSU T-SHIRT</div>
+      <div class="price">149<small>ZŁ</small></div>
+    </a>
+  </section>
+
+  <a class="ig" href="https://www.instagram.com/shidetsuclothing/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg>
+    SHIDETSUCLOTHING
+  </a>
+</main>
+
+<script>
+/* ---------- 3D logo: warstwy ułożone w głąb ---------- */
+const logo = document.getElementById('logo'), LAYERS = 14, DEPTH = 1.6;
+for (let i = LAYERS; i >= 0; i--) {
+  const img = new Image(); img.src = 'logo-hq.png'; img.alt = i ? '' : 'Shidetsu';
+  img.style.transform = `translateZ(${-i*DEPTH}px)`;
+  if (i) img.style.filter = `brightness(${0.18 + 0.25*(1-i/LAYERS)})`;
+  else img.className = 'front';
+  logo.appendChild(img);
+}
+const shine = document.createElement('div'); shine.className = 'shine'; shine.style.transform = 'translateZ(1px)';
+logo.appendChild(shine);
+
+let tx = 0, ty = 0, cx = 0, cy = 0, idle = true, t = 0;
+const stage = document.getElementById('stage');
+addEventListener('mousemove', e => {
+  idle = false;
+  tx = (e.clientX / innerWidth - .5) * 40;
+  ty = -(e.clientY / innerHeight - .3) * 25;
+});
+document.addEventListener('mouseleave', () => idle = true);
+addEventListener('deviceorientation', e => {
+  if (e.gamma == null) return; idle = false;
+  tx = Math.max(-25, Math.min(25, e.gamma)); ty = Math.max(-20, Math.min(20, (e.beta - 45) * -.6));
+});
+(function loop(){
+  t += .016;
+  const ax = idle ? Math.sin(t*.8)*18 : tx, ay = idle ? Math.sin(t*.55)*6 : ty;
+  cx += (ax - cx) * .08; cy += (ay - cy) * .08;
+  logo.style.transform = `rotateY(${cx}deg) rotateX(${cy}deg)`;
+  requestAnimationFrame(loop);
+})();
+
+document.getElementById('cfab').innerHTML = CART_SVG + '<span class="badge"></span>';
+</script>
 </body>
 </html>
